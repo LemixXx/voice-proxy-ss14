@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>VoiceProxy</RootNamespace>
+    <AssemblyName>VoiceProxy</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Local TTS assets (Piper binary, voice models, cache) and setup scripts are runtime files, not build content. -->
+  <ItemGroup>
+    <Content Remove="tts\**\*" />
+    <None Remove="tts\**\*" />
+  </ItemGroup>
+
+</Project>

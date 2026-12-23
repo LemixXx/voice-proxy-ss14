@@ -1,0 +1,41 @@
+# Caddy configuration for the "OBSCUR" voice proxy.
+# Caddy obtains and renews the HTTPS certificate automatically (ports 80/443 must be reachable).
+#
+# Option A (recommended): dedicated subdomain.
+#
+#   voice.example.com {
+#       encode zstd gzip
+#       reverse_proxy 127.0.0.1:5213
+#   }
+#
+#   Voice__PublicUrl=https://voice.example.com
+#
+# Option B: same domain as the website/game portal, under /voice/.
+# The page uses relative asset and WebSocket URLs, so it works from any subpath.
+#
+#   example.com {
+#       handle_path /voice/* {
+#           reverse_proxy 127.0.0.1:5213
+#       }
+#       handle {
+#           # your main site
+#       }
+#   }
+#
+#   Voice__PublicUrl=https://example.com/voice
+#
+# Caddy forwards WebSocket upgrades (/ws) transparently; no extra directives are needed.
+# The game API (/api/v1/voice/*) is protected by X-Api-Key and can stay reachable publicly,
+# but you may additionally restrict it to the game server's IP:
+#
+#   @voice_api path /api/v1/voice/*
+#   handle @voice_api {
+#       @not_game_server not remote_ip 203.0.113.10
+#       respond @not_game_server 403
+#       reverse_proxy 127.0.0.1:5213
+#   }
+
+{$VOICE_DOMAIN:voice.example.com} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:5213
+}

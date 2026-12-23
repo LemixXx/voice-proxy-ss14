@@ -1,0 +1,22 @@
+voice-proxy — Copyright (c) 2026 OBSCUR contributors
+(https://github.com/LemixXx/voice-proxy-ss14)
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+See the LICENSE file in this repository for the full text.
+
+This is the project's own code, written for the OBSCUR Space Station 14
+server. The companion game-server fork is
+https://github.com/LemixXx/OBSCUR-Frontier-SS14 (also AGPL-3.0).
+
+Third-party components (NOT part of this repository; downloaded locally by
+scripts/setup-tts.ps1 / scripts/setup-tts.sh, see tts/SOURCES.md):
+
+- Piper text-to-speech binary (release 2023.11.14-2) — MIT licence,
+  https://github.com/rhasspy/piper. Its archive also contains ONNX Runtime
+  and espeak-ng-data under their own licences.
+- Russian voice model ru_RU-irina-medium.onnx — from the rhasspy/piper-voices
+  dataset (Hugging Face); voice licences there are voice-specific, check the
+  dataset card before redistributing a model. The model is not redistributed
+  in this repository.
+
+Static assets in wwwroot/ (favicon.png, obscure-wordmark.png) are the
+project's own branding assets.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OBSCUR · Голосовой чат</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=3" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="obscure-wordmark.png?v=3" alt="OBSCUR" />
+        <div class="brand-copy">
+          <div class="brand-title">Голосовой чат</div>
+          <div class="brand-sub">proximity · захват микрофона</div>
+        </div>
+      </div>
+      <div class="top-status">
+        <span id="connBadge" class="badge badge-warn">соединение…</span>
+        <span id="roomBadge" class="badge">в эфире: 0</span>
+      </div>
+    </header>
+
+    <div class="stage-help">
+      <span>Захват микрофона для игры</span>
+      <span><kbd>V</kbd> — говорить</span>
+      <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> — тихо / средне / громко</span>
+    </div>
+
+    <main class="layout">
+      <section class="card">
+        <div class="card-head">
+          <h2>Микрофон</h2>
+          <span id="micBadge" class="badge badge-warn">запрос…</span>
+        </div>
+        <div class="meter" title="Уровень микрофона">
+          <div id="micMeter" class="meter-fill"></div>
+        </div>
+        <p id="micStatus" class="muted">Ожидаем разрешение на использование микрофона…</p>
+        <button id="retryMic" class="btn ghost hidden" type="button">Повторить запрос</button>
+        <p class="fine">Поток 16 кГц моно, задержка ~60 мс. Звук нигде не записывается.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Передача</h2>
+          <span id="pttBadge" class="badge badge-off">выключена</span>
+        </div>
+        <button id="pttBtn" class="ptt" type="button" disabled>
+          <span class="ptt-dot" aria-hidden="true"></span>
+          <span class="ptt-text">
+            <strong>Говорить</strong>
+            <small>удерживайте кнопку или <kbd>V</kbd></small>
+          </span>
+        </button>
+
+        <div class="modes" role="group" aria-label="Громкость голоса">
+          <button class="mode" data-mode="0" type="button">
+            <kbd>1</kbd><span>Тихо</span><small>3 м</small>
+          </button>
+          <button class="mode active" data-mode="1" type="button">
+            <kbd>2</kbd><span>Средне</span><small>10 м</small>
+          </button>
+          <button class="mode" data-mode="2" type="button">
+            <kbd>3</kbd><span>Громко</span><small>16 м</small>
+          </button>
+        </div>
+        <p id="audioHint" class="hint hidden">Нажмите в любом месте страницы, чтобы браузер разрешил воспроизведение звука.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Вокруг</h2>
+          <span id="heardBadge" class="badge badge-off">слышно: 0</span>
+        </div>
+        <label class="row">
+          <input type="checkbox" id="hearOthers" checked />
+          <span>Слышать других</span>
+        </label>
+        <label class="row volume-row">
+          <span id="volumeLabel">Громкость</span>
+          <input type="range" id="volume" min="0" max="100" value="100" />
+        </label>
+        <ul id="playerList" class="players"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
